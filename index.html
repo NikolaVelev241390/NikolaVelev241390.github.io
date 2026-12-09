@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikola Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an AI and data science student. Visitors browse project pages on Bulgarian speech emotion recognition, sign language recognition, plant root segmentation, a generative AI platform, a recommender system and smart-contract security, and read a web version of the CV. Bright white pages with a different cheerful colour per project and key figures and tools in colourful panels on the home page, like a developer portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and upbeat: a bright student portfolio read by recruiters
+   IDEA a colour-coded index of work: each project has its own bright colour
+   PICTURE an at-a-glance panel of real figures and tools in project colours
+   COLOUR fixed bright palette on white in every theme: orange, sky blue, green, pink, sun yellow; dark blue only for text
+   TYPE Source Serif 4 display + Open Sans text
+   LAYOUT laptop: title left, figures right; phone: title, figures, cards */
+:root{color-scheme:light;--bg:#ffffff;--ink:#14212c;--blue:#00406b;--soft:#f4f6f8;--tint:#e4f4fc;--line:#e3e6ea;--muted:#56626c;--link:#006994;--or:#ee7622;--sky:#3bb4e5;--grn:#76bc20;--pnk:#ef5b8c;--sun:#ffc531}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Open Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0;color:var(--blue)}
+a{color:var(--link)}a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--soft);color:var(--blue);font-size:13px;padding:3px 9px}
+.todo{color:var(--muted);border-bottom:1px dashed var(--muted)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:60px}
+.brand{font-family:'Source Serif 4',Georgia,serif;font-size:20px;color:var(--blue);text-decoration:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.nav ul a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--or)}
+</style>
+<nav class="nav" aria-label="Main">
+<div class="wrap">
+<a class="brand" href="#home">Nikola Velev</a>
+<ul>
+<li><a href="#home" data-nav="home">Home</a></li>
+<li><a href="#work" data-nav="work">Projects</a></li>
+<li><a href="#cv" data-nav="cv">CV</a></li>
+<li><a href="#contact" data-nav="contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<main id="view-home">
+<style>
+.hero{background:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:#fff1e3}
+.hero::after{content:'';position:absolute;left:-90px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:#e9f7fd}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,52px);margin-bottom:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#ffd76a 62%)}
+.hero p{margin:0 0 22px;max-width:36em;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;font-weight:700;text-decoration:none;border-radius:999px}
+.btn.pri{background:var(--or);color:#fff}.btn.pri:hover{background:#d9651a;color:#fff}
+.btn.sec{border:2px solid var(--sky);color:var(--blue)}.btn.sec:hover{background:var(--sky);color:#fff}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g{background:var(--cb);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border-top:6px solid var(--c)}
+a.g:hover{transform:translateY(-2px)}
+.g b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(34px,4vw,44px);line-height:1;color:var(--c);white-space:nowrap}
+.g span{font-size:14px;line-height:1.4}
+.g-wide{grid-column:1/-1}
+.gl{font-weight:700;color:var(--c)}
+.g .chips li{background:#fff;border-radius:999px;color:var(--ink)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.glance{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band">
+<div class="wrap">
+<div>
+<h1>I build AI that understands people, <em>end to end</em>.</h1>
+<p>Third-year Applied Data Science &amp; AI student at Breda University of Applied Sciences, and a former smart-contract security researcher. I train models and ship the systems around them, from the first experiment to a working product.</p>
+<div class="btns"><a class="btn pri" href="#work">See my projects</a><a class="btn sec" href="#cv">Read my CV</a></div>
+</div>
+<div class="glance" aria-label="At a glance">
+<a class="g" style="--c:#e8650f;--cb:#fff1e3" href="#work"><b>5</b><span>AI and data projects, from research to working apps</span></a>
+<a class="g" style="--c:#7c4dea;--cb:#f1ebfe" href="#p-sign"><b>~92%</b><span>accuracy recognising sign language letters live</span></a>
+<a class="g" style="--c:#00406b;--cb:#e8eef4" href="#p-security"><b>10+</b><span>valid smart-contract security findings</span></a>
+<div class="g g-wide" style="--c:#3e8600;--cb:#eef8e2"><span class="gl">What I work with</span><ul class="chips"><li>Python</li><li>Transformers</li><li>TensorFlow</li><li>MediaPipe</li><li>FastAPI</li><li>Flask</li><li>React</li><li>Docker</li><li>Azure ML</li></ul></div>
+</div>
+</div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+.head h2{font-size:clamp(30px,4vw,40px)}
+.head p{margin:0;color:var(--muted);max-width:34em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;box-shadow:0 4px 18px rgba(20,33,44,.08);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 28px rgba(20,33,44,.14);transform:translateY(-3px)}
+.card{border-top:8px solid var(--c)}
+.cimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cb)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:22px}
+.card:hover h3{color:var(--link)}
+.meta{font-size:13px;color:var(--muted);margin:0}
+.card p.sum{margin:0;font-size:15px}
+.card .chips li,.detail .chips li{background:var(--cb);color:var(--ink);border-radius:999px}
+.card .chips{margin-top:auto;padding-top:6px}
+.live{display:inline-block;background:var(--or);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:2px}
+</style>
+<section class="band" id="work">
+<div class="wrap">
+<div class="head"><h2>Projects</h2><p>University projects, research and my own builds. Open any card for the full story and the stack.</p></div>
+<div class="grid" id="cards"></div>
+</div>
+</section>
+
+</main>
+
+<style>
+.detail .wrap{max-width:980px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.detail h1{font-size:clamp(34px,5vw,50px);margin:8px 0 10px}
+.detail .lead{font-size:18px;margin:0 0 24px;max-width:40em}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols h2{font-size:24px;margin-bottom:10px}
+.built{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.built li{display:grid;grid-template-columns:1.2em minmax(0,1fr)}
+.built li::before{content:'>';color:var(--c,var(--or));font-weight:700}
+.side{display:flex;flex-direction:column;gap:18px}
+.stats{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.stats li{background:var(--cb);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column}
+.stats b{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,36px);line-height:1.1;color:var(--c);white-space:nowrap}
+.stats span{font-size:14px;color:var(--ink)}
+.side .btn{align-self:flex-start}
+.hero-img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:center 35%;border-radius:20px;margin-bottom:28px;background:var(--cb)}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px}
+.pager a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="view-project" class="detail band" hidden><div class="wrap" id="detail"></div></main>
+
+<style>
+.cv .wrap{max-width:1040px}
+.cvtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;border-bottom:3px solid var(--blue);padding-bottom:18px;margin-bottom:28px}
+.cvtop h1{font-size:clamp(36px,5vw,48px)}
+.cvtop p{margin:4px 0 0;color:var(--muted)}
+.who{display:flex;align-items:center;gap:20px;flex-wrap:wrap;flex:1 1 520px}
+.who>div{flex:1 1 260px}
+.me{flex:none}
+.me{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px var(--sky)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cv h2{font-size:26px;margin:0 0 12px}
+.cv section{margin-bottom:30px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.row b{color:var(--blue)}.row span{color:var(--muted);white-space:nowrap}
+.cv .built{margin-top:8px}
+.galh{font-family:'Open Sans',sans-serif;font-size:16px;font-weight:700;color:var(--blue);margin:20px 0 10px}
+.gal{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.gal button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:100%;border-radius:12px;background:var(--soft);padding:6px}
+.gal button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
+.gal span{font-size:13px;line-height:1.3;padding:0 4px 4px}
+.lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh}
+.lb::backdrop{background:rgba(20,33,44,.78)}
+.lb img{max-width:100%;max-height:86vh;display:block;border-radius:10px}
+.lb .x{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.skills h3{font-family:'Open Sans',sans-serif;font-size:15px;font-weight:700;color:var(--blue);margin:0 0 8px}
+.skills section{margin-bottom:22px}
+@media(max-width:760px){.cvgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="view-cv" class="cv band" hidden>
+<div class="wrap">
+<div class="cvtop">
+<div class="who"><img class="me" src="img/me.jpg" alt="Photo of Nikola Velev" width="120" height="120"><div><h1>Nikola Velev</h1><p>Applied Data Science &amp; AI student · machine learning, computer vision and NLP · Breda, the Netherlands</p></div></div>
+<a class="btn pri" href="#contact">Get in touch</a>
+</div>
+<div class="cvgrid">
+<div>
+<section><h2>Profile</h2><p style="margin:0">Third-year Applied Data Science &amp; AI student at Breda University of Applied Sciences, with a background in competitive smart-contract security research. I build machine learning systems end to end: training and evaluating models, then the APIs, interfaces and infrastructure that put them in front of people. I like problems where AI meets people: understanding speech, emotion and behaviour, and turning that into products that work.</p></section>
+<section><h2>Education</h2>
+<div class="row"><b>BSc Applied Data Science &amp; AI</b><span>2024 – present</span></div>
+<p class="meta">Breda University of Applied Sciences (BUas), Breda</p>
+<p style="margin:8px 0 0">Project-based programme covering NLP, computer vision, deep learning, MLOps, statistics, recommender systems and generative AI, each block delivered for a real client or research partner.</p>
+</section>
+<section><h2>Experience</h2>
+<div class="row"><b>Freelance Web3 Security Researcher</b><span>2023 – 2025</span></div>
+<p class="meta">Sherlock and other audit-contest platforms · remote</p>
+<ul class="built">
+<li>Audited smart-contract codebases in time-boxed public contests, competing against other security researchers.</li>
+<li>More than 10 findings judged valid by the platforms.</li>
+<li>Learned to read large unfamiliar systems quickly, think like an attacker and explain issues so developers can fix them.</li>
+</ul>
+<a href="#p-security">Read more about this work</a>
+</section>
+<section><h2>Achievements</h2>
+<div class="row"><b>Mathematics competitions</b><span>2015 – 2019</span></div>
+<p class="meta">Bulgaria · while at Mathematics High School "Baba Tonka", Ruse</p>
+<ul class="built">
+<li>Mathematical Attack, regional maths competition in Ruse: 1st place (team, grade 5, 2017), 2nd place (team, grade 6, 2018), 3rd place (team, grade 7, 2019) and 6th place (individual, grade 4, 2016).</li>
+<li>Medals at the Union of Bulgarian Mathematicians Easter Maths Competition in Ruse (2015, 2017), Chernorizets Hrabar (2015) and the Acad. Kiril Popov tournament in Shumen (2015).</li>
+<li>Competed in the international Mathematics Without Borders tournament (2017, 2018).</li>
+</ul>
+<div class="row"><b>Table tennis</b><span>2018 – 2023</span></div>
+<ul class="built">
+<li>1st place, Ruse municipal school games, boys grades 5–7 (2018–19).</li>
+<li>School table tennis champion (2019, 2023).</li>
+</ul>
+<h3 class="galh">Certificates and medals</h3>
+<ul class="gal">
+<li><button type="button" data-full="img/cert-2017-1st.jpg"><img src="img/cert-2017-1st.jpg" alt="Certificate: Mathematical Attack 2017, 1st place, grade 5" loading="lazy"><span>1st place, 2017</span></button></li>
+<li><button type="button" data-full="img/cert-2018-2nd.jpg"><img src="img/cert-2018-2nd.jpg" alt="Certificate: Mathematical Attack 2018, 2nd place, grade 6" loading="lazy"><span>2nd place, 2018</span></button></li>
+<li><button type="button" data-full="img/cert-2019-3rd.jpg"><img src="img/cert-2019-3rd.jpg" alt="Certificate: Mathematical Attack 2019, 3rd place, grade 7" loading="lazy"><span>3rd place, 2019</span></button></li>
+<li><button type="button" data-full="img/cert-2016-6th.jpg"><img src="img/cert-2016-6th.jpg" alt="Certificate: Mathematical Attack 2016, 6th place, grade 4" loading="lazy"><span>6th place, 2016</span></button></li>
+<li><button type="button" data-full="img/cert-mwb-2017.jpg"><img src="img/cert-mwb-2017.jpg" alt="Certificate: Mathematics Without Borders, October 2017" loading="lazy"><span>Maths Without Borders, 2017</span></button></li>
+<li><button type="button" data-full="img/cert-mwb-2018.jpg"><img src="img/cert-mwb-2018.jpg" alt="Certificate: Mathematics Without Borders, October 2018" loading="lazy"><span>Maths Without Borders, 2018</span></button></li>
+<li><button type="button" data-full="img/medals.jpg"><img src="img/medals.jpg" alt="Medals from maths competitions" loading="lazy"><span>Competition medals</span></button></li>
+</ul>
+<p class="meta">Classmates' names on team certificates are blurred.</p>
+</section>
+<section><h2>Projects</h2><ul class="built" id="cvprojects"></ul></section>
+</div>
+<aside class="skills">
+<section><h3>Machine learning</h3><ul class="chips"><li>Hugging Face Transformers</li><li>Transformer fine-tuning</li><li>Whisper</li><li>U-Net</li><li>Real-time computer vision</li><li>MediaPipe</li><li>TensorFlow / Keras</li><li>LSTM</li><li>Multi-task learning</li><li>Captum</li><li>Azure ML</li><li>MLflow</li><li>pandas</li></ul></section>
+<section><h3>Engineering</h3><ul class="chips"><li>Python</li><li>Flask</li><li>FastAPI</li><li>pytest</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>MinIO</li><li>Docker</li><li>GitHub Actions</li><li>Git LFS</li></ul></section>
+<section><h3>Security</h3><ul class="chips"><li>Smart-contract auditing</li><li>Adversarial code review</li><li>Clear written reports</li></ul></section>
+<section><h3>Languages</h3><p style="margin:0;font-size:15px">Bulgarian, native<br>English, C1</p></section>
+</aside>
+</div>
+</div>
+</main>
+
+<style>
+.foot{background:#e9f7fd;color:var(--ink);border-top:6px solid var(--sky)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.foot h2{font-size:clamp(30px,4vw,40px);margin-bottom:10px}
+.foot p{margin:0}
+.foot dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;background:#fff;padding:18px;border-radius:16px}
+.foot dt{color:var(--muted)}.foot dd{margin:0;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--muted);margin-top:28px}
+@media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot band" id="contact">
+<div class="wrap">
+<div><h2>Let's talk</h2><p>I'm looking for an internship in AI and data science. I'm happy to walk through any of these projects or show the code.</p></div>
+<dl>
+<dt>Email</dt><dd><a href="mailto:nikolavelev3505@gmail.com">nikolavelev3505@gmail.com</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/NikolaVelev241390">github.com/NikolaVelev241390</a></dd>
+<dt>Based in</dt><dd>Breda, the Netherlands</dd>
+</dl>
+</div>
+</footer>
+<dialog class="lb" id="lb" aria-label="Certificate"><img id="lbimg" alt=""><button class="x" type="button" id="lbx" aria-label="Close">×</button></dialog>
+
+<script>
+{
+const P=[
+{id:'speech',img:'img/speech.jpg',alt:'Illustration of natural language processing: two heads facing each other with sound waves between them',t:'Bulgarian speech emotion recognition',art:'wave',ctx:'NLP block (FAI2) · team of students',when:'2025–26',sum:'A full-stack system that transcribes Bulgarian speech and predicts the emotion in each sentence, with explanations of which words drove each prediction.',built:['Whisper transcription feeding fine-tuned transformer classifiers with 7 and 8 emotion labels, compared across models.','Hyperparameter sweeps on a shared Azure ML GPU cluster, tracked in MLflow, working around out-of-memory errors from cluster contention.','FastAPI backend with multi-model support, PostgreSQL scores stored as JSONB through an Alembic migration, and model files served from MinIO.','In-process monitoring of model performance with a bounded rolling window, and feature gating for Azure versus on-premise deployments.','Found and fixed a bug in the classifier that silently dropped emotion labels from results.','Token-level explanations with Captum Integrated Gradients, rendered in React as colour-coded words.','React and TypeScript frontend with generated API types, model selection, an emotion donut chart and live job polling.','Docker Compose stack, images on GHCR, Git LFS for models, and GitHub Actions CI with mocked model tests.'],stack:['Whisper','Transformers','Azure ML','MLflow','Captum','FastAPI','PostgreSQL','React','Docker']},
+{id:'roots',img:'img/roots.jpg',alt:'Arabidopsis plants from above next to their colour-coded segmentation masks',t:'Plant root segmentation with a multi-task U-Net',art:'roots',ctx:'Research project for NPEC · individual',when:'Mar–Apr 2026',sum:'Computer vision for the Netherlands Plant Eco-phenotyping Centre: segmenting Arabidopsis thaliana roots in lab images so they can be measured automatically.',built:['Designed a U-Net with a second head that regresses a distance transform, an auxiliary task that helps keep thin roots connected.','Built the inference pipeline and the evaluation notebooks.','Wrote a data management plan for the project.','Presented the work as an A0 research poster and a 5-minute talk.'],stack:['U-Net','Multi-task learning','Computer vision','Python']},
+{id:'sign',img:'img/sign.jpg',alt:'A man signing with his hands, shown close up',t:'Dutch Sign Language recognition',art:'sign',ctx:'BUas challenge',when:'Jan 2026',repo:'https://github.com/ViktorAndreev240780/Dutch-Sign-Language-Project',stats:[['26','letters of the NGT alphabet'],['~92%','accuracy, static letters'],['~88%','accuracy, moving letters'],['19,700','training images']],sum:'A web app that recognises all 26 letters of the Dutch Sign Language (NGT) alphabet from a live webcam, and helps people learn them with feedback on each finger.',built:['MediaPipe hand tracking turns each video frame into 21 hand landmarks (63 coordinates), so the models learn hand shape rather than pixels.','Two models with smart routing: a dense network for the 21 static letters, and an LSTM over 40-frame sequences for the 5 letters that need motion (H, J, U, X, Z).','Built my own dataset of about 19,700 images with collection scripts, then extracted landmark features from them for training.','Flask API that detects the hand, extracts features and sends each request to the right model, made faster with image resizing, frame skipping, prediction caching and multithreading.','React and Vite frontend with a live test page showing predictions and confidence, a learning mode that colours each finger green or red, and a page for adding new training images.'],stack:['MediaPipe','TensorFlow / Keras','LSTM','OpenCV','Flask','React','Vite','scikit-learn']},
+{id:'recsys',t:'TikTok-style recommender',art:'feed',ctx:'Recommender systems elective',when:'2026–27',live:true,sum:'A recommender inspired by TikTok’s For You feed, which learns what each user wants to see next from how they interact.',built:['Built as the project for the recommender systems elective of the ADSAI programme.','Project in progress: details and results will be added as it develops.'],stack:['Recommender systems','Python']},
+{id:'comfy',img:'img/comfy.jpg',alt:'The Comfy logo: yellow lettering on a blue background',t:'Governed ComfyUI platform',art:'nodes',ctx:'Gen AI for Games · team project',when:'2026–27',live:true,sum:'A BUas-hosted ComfyUI environment where game and AI students can use image-generation workflows, with the university in control of models, access and compute.',built:['Built for two clients: CMGT and the ADS&AI programme.','Our own worker images instead of community Docker images, so we control exactly what runs.','Reviewed teammates’ pull requests as part of the team workflow.'],stack:['ComfyUI','Docker','Generative AI','Code review']},
+{id:'security',img:'img/security.jpg',alt:'Illustration of smart contract auditing: a shield with a lock and a magnifying glass over lines of code',t:'Smart-contract security research',art:'shield',ctx:'Freelance · Sherlock and other platforms',when:'2023–2025',sum:'From 2023 to 2025 I competed in public audit contests, where researchers review a protocol’s smart contracts against the clock and only findings the judges accept count. More than 10 of mine were accepted as valid.',built:['Audited smart-contract codebases in time-boxed public contests.','More than 10 findings judged valid by the platforms.','Wrote clear reports so protocol teams could understand and fix each issue.','Worked independently, reading large unfamiliar systems quickly and thinking like an attacker.'],stack:['Solidity','Code review','Security reports']}
+];
+const C={speech:['#e8650f','#fff1e3'],roots:['#3e8600','#eef8e2'],sign:['#7c4dea','#f1ebfe'],recsys:['#d6336c','#fde9f0'],comfy:['#0a7fbf','#e6f5fc'],security:['#00406b','#e8eef4']};
+const cv=id=>`--c:${C[id][0]};--cb:${C[id][1]}`;
+const chips=a=>`<ul class="chips">${a.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+document.getElementById('cards').innerHTML=P.map(p=>`<a class="card" style="${cv(p.id)}" href="#p-${p.id}">${p.img?`<img class="cimg" src="${p.img}" alt="">`:''}<div class="body"><p class="meta">${p.ctx}${p.when?' · '+p.when:''}</p><h3>${p.t}${p.live?'<span class="live">In progress</span>':''}</h3><p class="sum">${p.sum}</p>${chips(p.stack.slice(0,5))}</div></a>`).join('');
+document.getElementById('cvprojects').innerHTML=P.filter(p=>p.id!='security').map(p=>`<li><span><a href="#p-${p.id}">${p.t}</a> · ${p.ctx.toLowerCase()}${p.when?' · '+p.when:''}</span></li>`).join('');
+const views={home:document.getElementById('view-home'),project:document.getElementById('view-project'),cv:document.getElementById('view-cv')};
+const det=document.getElementById('detail');
+const show=v=>{for(const k in views)views[k].hidden=k!=v};
+const mark=n=>document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav==n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const route=()=>{const h=location.hash.slice(1)||'home';
+if(h.startsWith('p-')){const i=P.findIndex(p=>'p-'+p.id==h);if(i>=0){const p=P[i],pv=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
+det.style.cssText=cv(p.id);det.innerHTML=`<a class="back" href="#work">← All projects</a><p class="meta">${p.ctx}${p.when?' · '+p.when:''}${p.live?'<span class="live">In progress</span>':''}</p><h1>${p.t}</h1><p class="lead">${p.sum}</p>${p.img?`<img class="hero-img" src="${p.img}" alt="${p.alt}">`:''}${p.stats?`<ul class="stats">${p.stats.map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul>`:''}<div class="cols"><div><h2>What I built</h2><ul class="built">${p.built.map(b=>`<li><span>${b}</span></li>`).join('')}</ul></div><div class="side">${p.repo?`<a class="btn pri" href="${p.repo}">View the code on GitHub</a>`:''}<dl class="facts"><dt>Context</dt><dd>${p.ctx}</dd>${p.when?`<dt>When</dt><dd>${p.when}</dd>`:''}</dl>${chips(p.stack)}</div></div><nav class="pager" aria-label="More projects"><a href="#p-${pv.id}">← ${pv.t}</a><a href="#p-${nx.id}">${nx.t} →</a></nav>`;
+show('project');mark('work');window.scrollTo(0,0);return}}
+if(h=='cv'){show('cv');mark('cv');window.scrollTo(0,0);return}
+show('home');mark(h=='work'?'work':h=='contact'?'contact':'home');
+if(h=='home')window.scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}};
+addEventListener('hashchange',route);route();
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
+document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.full;lbi.alt=b.querySelector('img').alt;try{lb.showModal()}catch(e){}}));
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target==lb)lb.close()});
+}
+</script>
+</body>
+</html>
